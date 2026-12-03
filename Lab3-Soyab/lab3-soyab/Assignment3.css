@@ -1,0 +1,505 @@
+/* =========================================================
+   Lab 3 - Soyab.dev Portfolio (upgrade of Lab 2 CSS)
+   Same look as Lab 2, now using Flexbox + Grid, relative units
+   (rem, %, vw, clamp), animations, hover effects, media queries.
+   ========================================================= */
+
+/* ---------- Theme variables (Lab 2 colours kept) ---------- */
+:root {
+    --black: #000000;
+    --yellow: #ffee00;
+    --orange: #ffa500;
+    --green: #008000;
+    --green-hover: #00a000;
+    --teal: #16b68a;
+    --timeline: #20c997;
+    --light: #f2f2f2;
+    --radius: 0.75rem;
+    --shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.15);
+    --shadow-hover: 0 0.6rem 1.4rem rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- General Styling ---------- */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    color: #111111;
+    background-color: white;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;      /* sticky header won't cover headings */
+}
+
+p { line-height: 1.6; }
+
+/* Font hierarchy: headings scale with the screen using clamp() */
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+
+.subtitle {
+    color: gray;
+    margin-top: -0.6rem;
+}
+
+/* Sections fade in when the page loads */
+.fade-in { animation: fadeIn 1s ease both; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(1.5rem); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Header (Flexbox) ---------- */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--black);
+    color: white;
+    padding: 1.25rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.menu a:hover {
+    color: var(--yellow);
+    border-color: var(--yellow);
+}
+
+/* ---------- Hero Section (Flexbox) ---------- */
+#home {
+    background-color: var(--black);
+    color: white;
+    padding: 5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+    min-height: 18rem;
+}
+
+.hero-text { flex: 1; }          /* text takes remaining space, image sits right */
+
+.hero-text h1 {
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    line-height: 1.2;
+}
+
+.hero-text p { font-size: 1.1rem; }
+
+/* Animated text: colour keeps changing */
+.animated-title {
+    animation: colorChange 4s linear infinite;
+}
+
+@keyframes colorChange {
+    0%   { color: #ffee00; }
+    33%  { color: #20c997; }
+    66%  { color: #ff8fab; }
+    100% { color: #ffee00; }
+}
+
+.hero-image {
+    width: min(16rem, 40vw);
+    aspect-ratio: 1;              /* always a perfect circle */
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-right: 4%;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-0.7rem); }
+}
+
+.emoji {
+    font-size: clamp(3.5rem, 9vw, 5.3rem);
+    text-align: center;
+    line-height: 1.2;
+}
+
+.emoji p {
+    margin-top: -0.3rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.tag {
+    position: absolute;
+    bottom: 1.2rem;
+    right: -0.6rem;
+    background-color: var(--yellow);
+    color: black;
+    padding: 0.7rem;
+    font-weight: bold;
+    border-radius: 0.3rem;
+}
+
+/* ---------- Buttons ---------- */
+.yellow-btn {
+    display: inline-block;
+    background-color: var(--yellow);
+    color: black;
+    text-decoration: none;
+    padding: 0.9rem 1.4rem;
+    margin-top: 1rem;
+    margin-right: 0.6rem;
+    border-radius: 0.6rem;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.yellow-btn:hover {
+    background-color: var(--orange);
+    transform: translateY(-4px);
+}
+
+.green-btn {
+    display: inline-block;
+    background-color: var(--green);
+    color: white;
+    text-decoration: none;
+    padding: 0.65rem 1rem;
+    border-radius: 0.5rem;
+    margin-top: 0.6rem;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.green-btn:hover {
+    background-color: var(--green-hover);
+    transform: translateY(-3px);
+}
+
+/* ---------- Welcome Section (Grid) ---------- */
+#welcome { padding: 3.2rem 5%; }
+
+.welcome-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 3 equal columns */
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.welcome-card {
+    display: flex;                 /* Flexbox inside Grid: keeps buttons aligned */
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: var(--light);
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.welcome-card p { flex: 1; }     /* pushes the button to the bottom */
+.welcome-card span { font-size: 1.5rem; }
+
+.welcome-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ---------- About Section (Grid) ---------- */
+#about { padding: 3.2rem 6%; }
+
+.about-content {
+    display: grid;
+    grid-template-columns: 3fr 1fr;          /* story 75% / facts 25% */
+    align-items: start;
+    gap: 2.5rem;
+    margin-top: 2.2rem;
+}
+
+.facts {
+    background-color: #e5e2e2;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    box-shadow: 1px 2px 4px gray;
+    transition: transform 0.3s;
+}
+
+.facts:hover { transform: translateY(-5px); }
+
+.facts h1 { font-size: 1.9rem; }
+
+/* ---------- Skills and Projects (Grid) ---------- */
+#skills, #projects { padding: 3.2rem 5%; }
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));  /* auto-reflow */
+    gap: 1.5rem;
+    margin-top: 2.2rem;
+}
+
+.card {
+    padding: 1.6rem;
+    border: 1px solid #eeeeee;
+    border-radius: 0.8rem;
+    box-shadow: 0 2px 8px #dddddd;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--teal);
+}
+
+.icon { font-size: 1.75rem; }
+.card h3 { font-size: 1.25rem; }
+.card p { color: #555555; line-height: 1.6; }
+
+/* ---------- Skill Progress Bars ---------- */
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.9rem;
+    font-size: 0.9rem;
+}
+
+.progress {
+    background-color: #dddddd;
+    height: 0.5rem;
+    border-radius: 0.6rem;
+    margin-top: 0.6rem;
+    overflow: hidden;
+}
+
+/* Shared bar style; each skill only sets its own width */
+.progress div {
+    height: 100%;
+    background-color: var(--teal);
+    border-radius: 0.6rem;
+    animation: fillBar 1.5s ease-out both;    /* bar grows from 0 */
+}
+
+.html-progress    { width: 85%; }
+.css-progress     { width: 65%; }
+.flex-progress    { width: 45%; }
+.problem-progress { width: 70%; }
+
+@keyframes fillBar { from { width: 0; } }
+
+/* ---------- Project Labels & Tags ---------- */
+.project-label {
+    display: inline-block;
+    background-color: #d9f7eb;
+    color: #26966f !important;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.skill-tag {
+    display: inline-block;
+    background-color: #edf3ff;
+    color: #5279c8;
+    padding: 0.3rem 0.75rem;
+    border-radius: 1.25rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-right: 0.3rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.skill-tag:hover {
+    background-color: #5279c8;
+    color: white;
+}
+
+/* ---------- Achievements Timeline (Flexbox) ---------- */
+#achievements { padding: 3.2rem 5%; }
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: min(60%, 45rem);
+    margin: 2.5rem auto;
+    border-left: 4px solid var(--timeline);
+    padding-left: 2rem;
+}
+
+.milestone {
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.milestone:hover { transform: translateX(0.6rem); }
+
+.milestone:before {
+    content: "";
+    width: 0.9rem;
+    height: 0.9rem;
+    background-color: var(--timeline);
+    border-radius: 50%;
+    position: absolute;
+    left: -2.6rem;
+    top: 0.5rem;
+}
+
+.milestone-label {
+    color: #999999;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.milestone h3 { margin-top: 0.5rem; }
+
+.upcoming:before { background-color: #cccccc; }
+
+/* ---------- Contact Section (Grid) ---------- */
+#contact { padding: 3.2rem 6%; }
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-top: 2rem;
+}
+
+.contact-form {
+    padding: 1.6rem;
+    border: 1px solid #cccccc;
+    box-shadow: 1px 2px 4px gray;
+    border-radius: 0.3rem;
+}
+
+.contact-form p {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #aaaaaa;
+    font-family: Arial, sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 0.2rem rgba(22, 182, 138, 0.25);
+}
+
+textarea {
+    height: 5rem;
+    resize: vertical;
+}
+
+button {
+    background-color: #a5ef65;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid #88cc50;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #8be34b;
+    transform: translateY(-3px);
+}
+
+/* ---------- Footer (Flexbox) ---------- */
+#footer {
+    background-color: var(--black);
+    color: white;
+    padding: 1.6rem 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#footer p { margin: 0.2rem 0; }
+
+.footer-logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+#footer a {
+    color: white;
+    text-decoration: none;
+    margin-top: 0.5rem;
+    transition: color 0.3s, transform 0.3s;
+}
+
+#footer a:hover {
+    color: var(--yellow);
+    transform: translateY(-3px);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   Breakpoints tested: 1024px (laptop), 768px (tablet), 480px (mobile)
+   ========================================================= */
+
+/* Laptop */
+@media (max-width: 1024px) {
+    .welcome-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    #header { justify-content: center; text-align: center; }
+    .menu   { justify-content: center; gap: 0.6rem 1rem; }
+
+    #home {
+        flex-direction: column;     /* text above image */
+        text-align: center;
+        gap: 2.5rem;
+    }
+
+    .hero-image { margin-right: 0; }
+
+    .welcome-cards,
+    .about-content,
+    .contact-content { grid-template-columns: 1fr; }   /* stack in one column */
+
+    .timeline { width: 85%; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .card-container { grid-template-columns: 1fr; }     /* cards stack */
+
+    .menu { font-size: 0.9rem; }
+
+    .timeline { width: 100%; padding-left: 1.5rem; }
+    .milestone:before { left: -2.1rem; }
+}
